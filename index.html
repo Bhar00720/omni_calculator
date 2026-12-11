@@ -8,7 +8,7 @@
     <meta name="description" content="Use our fast, responsive, and free online calculator. Perform basic arithmetic, scientific equations, and percentage calculations instantly in your browser.">
     <meta name="keywords" content="free scientific calculator online, quick web calculator free, fast browser calculator tool, simple percentage calculator online">
     <link rel="canonical" href="https://calculator.corelumetech.in/">
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://calculator.corelumetech.in/">
@@ -22,6 +22,16 @@
     <meta property="twitter:title" content="Free Online Calculator | BMI, EMI & Discount Calculators">
     <meta property="twitter:description" content="Use our free online calculator for standard math, BMI tracking, EMI loan calculation, and discounts. Fast, secure, and works offline.">
     <meta property="twitter:image" content="https://calculator.corelumetech.in/og-image.jpg">
+
+    <!-- Theme FOUC Prevention -->
+    <script>
+      (function(){
+        try {
+          var t = localStorage.getItem('corelume-theme') || 'light';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+      })();
+    </script>
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
@@ -43,13 +53,14 @@
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Standard arithmetic calculator with live calculation history tape",
-        "Triple-mode Percentage Calculator (X% of Y, X is % of Y, % Change)",
-        "Date difference calculator with day, month, and year breakdown",
-        "Unit converter for Length, Weight, and Temperature",
-        "BMI Calculator with WHO category assessment",
-        "Loan EMI Calculator with total interest visualization",
-        "Commercial Discount Calculator"
+        "Braun-inspired dual Standard & Scientific calculator with safe recursive-descent expression parser, DEG/RAD mode, memory bank, keyboard input, and interactive paper-tape history",
+        "CalcPad natural-language smart math scratchpad with variables, inline unit conversions, percentages, and multi-line aggregates",
+        "Loan & EMI Analyzer with synced sliders, animated SVG donut chart, extra monthly prepayment simulator, and exportable amortization schedule",
+        "8-category Unit Converter with live All Equivalents grid",
+        "Date & Age Calculator with business-day difference, birthday countdown, and date offset arithmetic",
+        "BMI & Daily Calorie (TDEE) health calculator with animated WHO spectrum gauge",
+        "Live Percentage and stacked Discount calculators with step-by-step formula breakdown",
+        "Programmer Base Converter (DEC, HEX, BIN, OCT) with interactive 16-bit and 32-bit toggle strip"
       ],
       "author": {
         "@type": "Organization",
@@ -102,34 +113,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What types of calculations can I perform with Omni Calculator?",
+          "name": "What calculation modes are included in Omni Calculator?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Omni Calculator integrates 7 distinct calculation modules: Standard arithmetic, Percentage calculations, Date difference computation, Unit conversions (length, weight, temperature), Health BMI, Financial Loan EMI, and Discount calculations."
+            "text": "Omni Calculator integrates 9 calculation modules in one hardware-inspired workspace: Standard & Scientific calculator, CalcPad natural-language math scratchpad, Percentage solver, Loan & EMI analyzer with amortization schedule, 8-category Unit Converter, Date & Age calculator, BMI & TDEE health metrics, Discount calculator, and Programmer Base (DEC/HEX/BIN/OCT) converter."
           }
         },
         {
           "@type": "Question",
-          "name": "How does the Percentage Calculator work?",
+          "name": "How does the CalcPad natural-language math scratchpad work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Percentage tab provides three dedicated calculators: calculating what X percent of Y is, finding what percentage X is of Y, and calculating the exact percentage increase or decrease between two values."
+            "text": "CalcPad lets you type multi-line math notes like salary = 8500, tax = 22% of salary, 120 km in miles, or sum, and calculates aligned results on every keystroke using a safe client-side expression engine."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I view previous calculations on the standard calculator?",
+          "name": "Can I simulate loan prepayments and export the EMI amortization table?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Omni Calculator includes a persistent session History Tape that records every calculation and result as you compute them, allowing quick reference and review."
+            "text": "Yes. The Loan & EMI module includes an Extra Monthly Prepayment input that calculates exact months saved and interest saved, an animated Principal vs. Interest SVG donut chart, and an expandable amortization schedule with one-click CSV export."
           }
         },
         {
           "@type": "Question",
-          "name": "Does Omni Calculator work offline?",
+          "name": "Does Omni Calculator run locally and protect my data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Omni Calculator is built with lightweight, client-side JavaScript. Once loaded, all computations run locally on your device without needing an active internet connection."
+            "text": "Yes. All calculations, scratchpad notes, and history tape entries run 100% client-side inside your browser without transmitting inputs to any server."
           }
         }
       ]
@@ -137,526 +148,963 @@
   ]
 }
     </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://quge5.com/88/tag.min.js" data-zone="266630" async data-cfasync="false"></script>
     <link rel="icon" href="favicon.jpg" type="image/jpeg">
 </head>
 <body>
-    <div class="app-container">
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar">
-            <h1 class="logo">
-                <i class="fa-solid fa-calculator"></i> Free Online Calculator — Simple & Scientific Web Calculator
-            </h1>
-            <nav class="nav-menu">
-                <button class="nav-btn active" data-target="standard"><i class="fa-solid fa-equals"></i> Standard</button>
-                <button class="nav-btn" data-target="percent"><i class="fa-solid fa-percent"></i> Percent</button>
-                <button class="nav-btn" data-target="date"><i class="fa-solid fa-calendar-days"></i> Date</button>
-                <button class="nav-btn" data-target="unit"><i class="fa-solid fa-ruler-combined"></i> Unit</button>
-                <button class="nav-btn" data-target="bmi"><i class="fa-solid fa-weight-scale"></i> BMI</button>
-                <button class="nav-btn" data-target="emi"><i class="fa-solid fa-house-chimney"></i> EMI</button>
-                <button class="nav-btn" data-target="discount"><i class="fa-solid fa-tags"></i> Discount</button>
+    <!-- Sticky Top Studio Bar -->
+    <header class="studio-topbar">
+        <div class="topbar-inner">
+            <div class="brand-lockup">
+                <span class="brand-badge" aria-hidden="true"><i class="fa-solid fa-calculator"></i></span>
+                <span class="brand-serial">CORELUME // 01</span>
+                <span class="led-dot" title="Client-Side Engine Ready"></span>
+                <span class="client-pill">CLIENT-SIDE</span>
+            </div>
+
+            <nav class="suite-nav" aria-label="Corelume Studio Suite">
+                <a href="https://calculator.corelumetech.in/" class="suite-link active">Calculator</a>
+                <a href="https://color-generator.corelumetech.in/" class="suite-link">Color</a>
+                <a href="https://dev-tools.corelumetech.in/" class="suite-link">Dev</a>
+                <a href="https://password-generator.corelumetech.in/" class="suite-link">Password</a>
+                <a href="https://qr-generator.corelumetech.in/" class="suite-link">QR</a>
+                <a href="https://text-tools.corelumetech.in/" class="suite-link">Text</a>
             </nav>
 
-
-        </aside>
-
-        <!-- Main Content Area -->
-        <main class="main-content">
-
-
-            <div class="calculator-wrapper">
-                <!-- Standard Calculator -->
-                <section id="standard" class="calc-section active">
-                    <h2>Standard Calculator</h2>
-                    <div class="calc-card standard-calc">
-                        <div class="display">
-                            <div class="previous-operand" id="prev-operand"></div>
-                            <div class="current-operand" id="curr-operand">0</div>
-                        </div>
-                        <div class="keypad">
-                            <button class="btn btn-action" data-action="clear">AC</button>
-                            <button class="btn btn-action" data-action="delete">DEL</button>
-                            <button class="btn btn-operator" data-operator="÷">÷</button>
-                            <button class="btn btn-operator" data-operator="*">×</button>
-                            <button class="btn btn-number" data-number="7">7</button>
-                            <button class="btn btn-number" data-number="8">8</button>
-                            <button class="btn btn-number" data-number="9">9</button>
-                            <button class="btn btn-operator" data-operator="-">-</button>
-                            <button class="btn btn-number" data-number="4">4</button>
-                            <button class="btn btn-number" data-number="5">5</button>
-                            <button class="btn btn-number" data-number="6">6</button>
-                            <button class="btn btn-operator" data-operator="+">+</button>
-                            <button class="btn btn-number" data-number="1">1</button>
-                            <button class="btn btn-number" data-number="2">2</button>
-                            <button class="btn btn-number" data-number="3">3</button>
-                            <button class="btn btn-equals span-two" data-action="equals">=</button>
-                            <button class="btn btn-number span-two" data-number="0">0</button>
-                            <button class="btn btn-number" data-number=".">.</button>
-                        </div>
-                    </div>
-                    <div class="history-tape calc-card" id="history-tape">
-                        <h3>History</h3>
-                        <div class="history-list" id="history-list"></div>
-                        <button class="btn-action btn" id="clear-history">Clear History</button>
-                    </div>
-
-                </section>
-
-                <!-- Percentage Calculator -->
-                <section id="percent" class="calc-section">
-                    <h2>Percentage Calculator</h2>
-                    
-                    <div class="calc-card form-calc" style="margin-bottom: 20px;">
-                        <h3>What is X% of Y?</h3>
-                        <div class="input-group" style="display: flex; gap: 10px; align-items: center;">
-                            <label style="margin:0;">What is</label>
-                            <input type="number" id="pct1-x" placeholder="X" style="width: 80px; margin: 0;">
-                            <label style="margin:0;">% of</label>
-                            <input type="number" id="pct1-y" placeholder="Y" style="width: 100px; margin: 0;">
-                            <button class="btn-primary" id="btn-calc-pct1" style="padding: 10px; margin: 0; min-width: auto; flex: 1;">=</button>
-                        </div>
-                        <div class="result-box" id="pct1-res" style="display: none; padding: 10px; margin-top: 10px;">
-                            <h3 style="margin:0;">Result: <span id="pct1-out">--</span></h3>
-                        </div>
-                    </div>
-
-                    <div class="calc-card form-calc" style="margin-bottom: 20px;">
-                        <h3>X is what % of Y?</h3>
-                        <div class="input-group" style="display: flex; gap: 10px; align-items: center;">
-                            <input type="number" id="pct2-x" placeholder="X" style="width: 80px; margin: 0;">
-                            <label style="margin:0;">is what % of</label>
-                            <input type="number" id="pct2-y" placeholder="Y" style="width: 100px; margin: 0;">
-                            <button class="btn-primary" id="btn-calc-pct2" style="padding: 10px; margin: 0; min-width: auto; flex: 1;">=</button>
-                        </div>
-                        <div class="result-box" id="pct2-res" style="display: none; padding: 10px; margin-top: 10px;">
-                            <h3 style="margin:0;">Result: <span id="pct2-out">--</span>%</h3>
-                        </div>
-                    </div>
-
-                    <div class="calc-card form-calc">
-                        <h3>% Increase / Decrease</h3>
-                        <div class="input-group" style="display: flex; gap: 10px; align-items: center;">
-                            <label style="margin:0;">From</label>
-                            <input type="number" id="pct3-x" placeholder="X" style="width: 80px; margin: 0;">
-                            <label style="margin:0;">to</label>
-                            <input type="number" id="pct3-y" placeholder="Y" style="width: 80px; margin: 0;">
-                            <button class="btn-primary" id="btn-calc-pct3" style="padding: 10px; margin: 0; min-width: auto; flex: 1;">=</button>
-                        </div>
-                        <div class="result-box" id="pct3-res" style="display: none; padding: 10px; margin-top: 10px;">
-                            <h3 style="margin:0;">Change: <span id="pct3-out">--</span>% (<span id="pct3-type">--</span>)</h3>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- BMI Calculator -->
-                <section id="bmi" class="calc-section">
-                    <h2>BMI Calculator</h2>
-                    <div class="calc-card form-calc">
-                        <div class="input-group">
-                            <label for="bmi-weight">Weight (kg)</label>
-                            <input type="number" id="bmi-weight" placeholder="e.g. 70" step="0.1">
-                        </div>
-                        <div class="input-group">
-                            <label for="bmi-height">Height (cm)</label>
-                            <input type="number" id="bmi-height" placeholder="e.g. 175" step="1">
-                        </div>
-                        <button class="btn-primary" id="btn-calc-bmi">Calculate BMI</button>
-                        <div class="result-box" id="bmi-result-box" style="display: none;">
-                            <h3>Your BMI: <span id="bmi-value">--</span></h3>
-                            <p id="bmi-category" class="category">--</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- EMI Calculator -->
-                <section id="emi" class="calc-section">
-                    <h2>EMI Calculator</h2>
-                    <div class="calc-card form-calc">
-                        <div class="input-group">
-                            <label for="emi-principal">Loan Amount</label>
-                            <input type="number" id="emi-principal" placeholder="e.g. 500000">
-                        </div>
-                        <div class="input-group">
-                            <label for="emi-rate">Interest Rate (% p.a.)</label>
-                            <input type="number" id="emi-rate" placeholder="e.g. 10.5" step="0.1">
-                        </div>
-                        <div class="input-group">
-                            <label for="emi-tenure">Loan Tenure (Years)</label>
-                            <input type="number" id="emi-tenure" placeholder="e.g. 5">
-                        </div>
-                        <button class="btn-primary" id="btn-calc-emi">Calculate EMI</button>
-                        <div class="result-box" id="emi-result-box" style="display: none;">
-                            <h3>Monthly EMI: <span id="emi-value">--</span></h3>
-                            <p>Total Interest: <span id="emi-interest">--</span></p>
-                            <p>Total Amount: <span id="emi-total">--</span></p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Discount Calculator -->
-                <section id="discount" class="calc-section">
-                    <h2>Discount Calculator</h2>
-                    <div class="calc-card form-calc">
-                        <div class="input-group">
-                            <label for="disc-price">Original Price</label>
-                            <input type="number" id="disc-price" placeholder="e.g. 1000">
-                        </div>
-                        <div class="input-group">
-                            <label for="disc-percent">Discount (%)</label>
-                            <input type="number" id="disc-percent" placeholder="e.g. 20" step="1" max="100">
-                        </div>
-                        <button class="btn-primary" id="btn-calc-disc">Calculate Discount</button>
-                        <div class="result-box" id="disc-result-box" style="display: none;">
-                            <h3>Final Price: <span id="disc-final">--</span></h3>
-                            <p>You Save: <span id="disc-saved">--</span></p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Date Calculator -->
-                <section id="date" class="calc-section">
-                    <h2>Date Calculator</h2>
-                    <div class="calc-card form-calc">
-                        <div class="input-group">
-                            <label for="date-start">Start Date</label>
-                            <input type="date" id="date-start">
-                        </div>
-                        <div class="input-group">
-                            <label for="date-end">End Date</label>
-                            <input type="date" id="date-end">
-                        </div>
-                        <button class="btn-primary" id="btn-calc-date">Calculate Difference</button>
-                        <div class="result-box" id="date-result-box" style="display: none;">
-                            <h3>Difference: <span id="date-diff-days">--</span></h3>
-                            <p><span id="date-diff-detailed">--</span></p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Unit Converter -->
-                <section id="unit" class="calc-section">
-                    <h2>Unit Converter</h2>
-                    <div class="calc-card form-calc">
-                        <div class="input-group">
-                            <label for="unit-type">Type</label>
-                            <select id="unit-type" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1); background-color: rgba(0, 0, 0, 0.2); color: #f8fafc; font-size: 1rem; outline: none; margin-bottom: 15px;">
-                                <option value="length">Length</option>
-                                <option value="weight">Weight</option>
-                                <option value="temperature">Temperature</option>
-                            </select>
-                        </div>
-                        <div class="input-group" style="display: flex; gap: 10px;">
-                            <div style="flex: 1;">
-                                <input type="number" id="unit-input" placeholder="Value">
-                                <select id="unit-from" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1); background-color: rgba(0, 0, 0, 0.2); color: #f8fafc; font-size: 1rem; outline: none; margin-top: 5px;">
-                                </select>
-                            </div>
-                            <div style="display: flex; align-items: center; justify-content: center; width: 40px;"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
-                            <div style="flex: 1;">
-                                <input type="number" id="unit-output" placeholder="Result" readonly>
-                                <select id="unit-to" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1); background-color: rgba(0, 0, 0, 0.2); color: #f8fafc; font-size: 1rem; outline: none; margin-top: 5px;">
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
+            <div class="studio-controls">
+                <button id="btn-shortcuts" class="icon-chip" type="button" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">
+                    <i class="fa-regular fa-keyboard"></i>
+                </button>
+                <button id="btn-sfx-toggle" class="icon-chip" type="button" title="Toggle Tactile Click Audio" aria-pressed="false">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                    <span>SFX</span>
+                </button>
+                <button id="btn-theme-toggle" class="icon-chip" type="button" title="Toggle Paper Light / Studio Dark" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
             </div>
-            
-            
-            
-        
-    
+        </div>
+    </header>
 
-
-    
-    
-
-
-  
-            
-    <!-- Rich SEO & EEAT Authority Section -->
-    <section class="seo-footer card" style="margin-top: 35px; padding: 32px 24px; border-radius: 16px; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); grid-column: 1 / -1; width: 100%;">
-        
-        <!-- Author Byline & Content Freshness -->
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 14px; margin-bottom: 24px; font-size: 0.85rem; color: #94a3b8;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-shield-halved" style="color: #38bdf8;"></i>
-                <span>Engineered & Verified by <strong>Corelume Tools Engineering Team</strong></span>
-            </div>
+    <!-- Tactile Hardware Hero Header -->
+    <section class="tool-hero reveal-1">
+        <div class="hero-row">
             <div>
-                <i class="fa-regular fa-clock" style="margin-right: 4px;"></i>
-                <time datetime="2026-10-26">Updated: October 2026</time> &bull; <span style="color: #10b981; font-weight: 600;">100% Client-Side Verified</span>
+                <h1>Free Online Calculator — Simple &amp; Scientific Web Calculator</h1>
+                <p class="hero-subtitle">Precision arithmetic, CalcPad scratchpad, Loan &amp; EMI prepayment analyzer, 8-category unit converter, health metrics, and developer base tools.</p>
             </div>
-        </div>
-
-        <!-- Direct Answer Definition -->
-        <h2 style="font-size: 1.6rem; color: #f8fafc; margin-bottom: 12px; font-weight: 700;">About Omni Calculator</h2>
-        <p style="color: #e2e8f0; font-size: 1.05rem; line-height: 1.7; margin-bottom: 24px;">Omni Calculator is a fast, responsive, and free multi-functional online calculator for standard arithmetic, percentage calculations, date differences, unit conversions, BMI, and loan EMI.</p>
-
-        <!-- Benchmark Statistics Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 28px;">
-            
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">7-in-1</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Calculation Modules</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">0ms</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Instant Calculation Latency</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">100%</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Fast & Offline Capable</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">0</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Data Sent to Servers</div>
-        </div>
-  
-        </div>
-
-        <!-- Key Takeaways Box (For AI Citations & Fast Extraction) -->
-        <div style="background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
-            <h3 style="color: #38bdf8; font-size: 1.15rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-bolt"></i> Key Takeaways & Quick Facts
-            </h3>
-            <ul style="list-style: none; padding: 0; margin: 0; color: #cbd5e1; font-size: 0.95rem; line-height: 1.6;">
-                
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>All-in-one suite combining general arithmetic, financial math, date calculation, and health metrics.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Dedicated Percentage Calculator answers "What is X% of Y", "X is what % of Y", and "% Increase/Decrease".</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Track your calculation steps with an interactive History Tape.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Perform unit conversions across metric and imperial systems seamlessly.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>100% private client-side processing with high-speed performance.</span>
-        </li>
-  
-            </ul>
-        </div>
-
-        <!-- Feature Specification & Comparison Table -->
-        <h3 style="font-size: 1.25rem; color: #f8fafc; margin-bottom: 14px; font-weight: 600;">How Omni Calculator Compares</h3>
-        <div style="overflow-x: auto; margin-bottom: 32px;">
-            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; color: #cbd5e1; background: rgba(0, 0, 0, 0.2); border-radius: 10px; overflow: hidden;">
-                <thead>
-                    <tr style="background: rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.15);">
-                        <th style="padding: 12px 14px; color: #f8fafc;">Feature</th>
-                        <th style="padding: 12px 14px; color: #38bdf8; text-align: center;">Omni Calculator</th>
-                        <th style="padding: 12px 14px; color: #94a3b8; text-align: center;">Standard Web Tools</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">7-in-1 Multi-Tool Interface</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Fragmented across sites</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Persistent History Tape Recording</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Often missing</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Clean Glassmorphism UI</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Confusing cluttered layout</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Dedicated 3-Way Percentage Solver</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Standard arithmetic only</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Instant Offline Calculation</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Requires active connection</td>
-        </tr>
-  
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Semantic FAQ Section -->
-        <h2 style="font-size: 1.45rem; color: #f8fafc; margin-bottom: 16px; font-weight: 700;">Frequently Asked Questions</h2>
-        <div>
-            
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> What types of calculations can I perform with Omni Calculator?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Omni Calculator integrates 7 distinct calculation modules: Standard arithmetic, Percentage calculations, Date difference computation, Unit conversions (length, weight, temperature), Health BMI, Financial Loan EMI, and Discount calculations.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> How does the Percentage Calculator work?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">The Percentage tab provides three dedicated calculators: calculating what X percent of Y is, finding what percentage X is of Y, and calculating the exact percentage increase or decrease between two values.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> Can I view previous calculations on the standard calculator?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Yes. Omni Calculator includes a persistent session History Tape that records every calculation and result as you compute them, allowing quick reference and review.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> Does Omni Calculator work offline?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Yes. Omni Calculator is built with lightweight, client-side JavaScript. Once loaded, all computations run locally on your device without needing an active internet connection.</p>
-        </article>
-  
+            <div class="hero-pills">
+                <span class="status-pill"><i class="fa-solid fa-microchip"></i> 9 Modules</span>
+                <span class="status-pill"><i class="fa-solid fa-shield-halved"></i> 100% Client-Side</span>
+                <span class="status-pill"><i class="fa-solid fa-bolt"></i> Safe Parser</span>
+            </div>
         </div>
     </section>
 
-    
-    <!-- Trust, Authority & Cross-Linking Footer -->
-    <footer class="card cross-link-footer" style="text-align: center; margin-top: 40px; padding: 28px 20px; border-radius: 16px; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); width: 100%; grid-column: 1 / -1;">
-        <div style="margin-bottom: 18px;">
-            <p style="margin: 0; font-size: 0.95rem; color: #cbd5e1;"><strong>Corelume Tools Suite:</strong> 
-                <a href="https://calculator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Calculator</a> | 
-                <a href="https://color-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Color Generator</a> | 
-                <a href="https://dev-tools.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Dev Tools</a> | 
-                <a href="https://password-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Password Generator</a> | 
-                <a href="https://qr-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">QR Generator</a> | 
-                <a href="https://text-tools.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Text Tools</a>
-            </p>
+    <!-- Main Studio Workspace -->
+    <main class="studio-shell">
+        <!-- Hardware Mode Switcher -->
+        <nav class="mode-dock reveal-2" aria-label="Calculator Modes">
+            <button type="button" class="mode-tab active" data-mode="standard"><i class="fa-solid fa-square-root-variable"></i><span>Standard / Sci</span></button>
+            <button type="button" class="mode-tab" data-mode="calcpad"><i class="fa-solid fa-file-lines"></i><span>CalcPad</span></button>
+            <button type="button" class="mode-tab" data-mode="percent"><i class="fa-solid fa-percent"></i><span>Percentage</span></button>
+            <button type="button" class="mode-tab" data-mode="emi"><i class="fa-solid fa-landmark"></i><span>Loan &amp; EMI</span></button>
+            <button type="button" class="mode-tab" data-mode="unit"><i class="fa-solid fa-ruler-combined"></i><span>Units</span></button>
+            <button type="button" class="mode-tab" data-mode="date"><i class="fa-solid fa-calendar-days"></i><span>Date &amp; Age</span></button>
+            <button type="button" class="mode-tab" data-mode="bmi"><i class="fa-solid fa-heart-pulse"></i><span>BMI &amp; TDEE</span></button>
+            <button type="button" class="mode-tab" data-mode="discount"><i class="fa-solid fa-tags"></i><span>Discount</span></button>
+            <button type="button" class="mode-tab" data-mode="base"><i class="fa-solid fa-microchip"></i><span>Base (Dev)</span></button>
+        </nav>
+
+        <!-- MODULE 1: Braun-Inspired Dual Standard / Scientific Calculator -->
+        <section id="mode-standard" class="calc-section active reveal-3">
+            <div class="calc-workspace">
+                <div class="panel calc-chassis">
+                    <div class="chassis-header">
+                        <div class="segmented-control" role="group" aria-label="Calculator Mode">
+                            <button type="button" id="btn-mode-std" class="seg-btn active">STD</button>
+                            <button type="button" id="btn-mode-sci" class="seg-btn">SCI</button>
+                        </div>
+                        <div class="chassis-right-controls">
+                            <button type="button" id="btn-angle-toggle" class="btn-tactile btn-xs" title="Toggle Degrees / Radians">DEG</button>
+                            <div class="mem-row" role="group" aria-label="Memory Keys">
+                                <button type="button" class="btn-tactile btn-xs" data-mem="MC">MC</button>
+                                <button type="button" class="btn-tactile btn-xs" data-mem="MR">MR</button>
+                                <button type="button" class="btn-tactile btn-xs" data-mem="M+">M+</button>
+                                <button type="button" class="btn-tactile btn-xs" data-mem="M-">M-</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Olive-Sage Retro LCD Screen -->
+                    <div class="lcd-screen" aria-live="polite">
+                        <div class="lcd-status">
+                            <span id="lcd-mode-badge" class="lcd-tag">STD</span>
+                            <span id="lcd-angle-badge" class="lcd-tag">DEG</span>
+                            <span id="lcd-mem-badge" class="lcd-tag lcd-tag-dim">MEM: 0</span>
+                        </div>
+                        <div id="calc-expr" class="lcd-expr"></div>
+                        <div id="calc-display" class="lcd-main">0</div>
+                        <div id="calc-preview" class="lcd-preview"></div>
+                    </div>
+
+                    <!-- Expandable Scientific Keys -->
+                    <div id="sci-keypad" class="sci-keypad" hidden>
+                        <button type="button" class="calc-key key-fn" data-insert="sin(">sin</button>
+                        <button type="button" class="calc-key key-fn" data-insert="cos(">cos</button>
+                        <button type="button" class="calc-key key-fn" data-insert="tan(">tan</button>
+                        <button type="button" class="calc-key key-fn" data-insert="ln(">ln</button>
+                        <button type="button" class="calc-key key-fn" data-insert="log(">log</button>
+
+                        <button type="button" class="calc-key key-fn" data-insert="asin(">sin⁻¹</button>
+                        <button type="button" class="calc-key key-fn" data-insert="acos(">cos⁻¹</button>
+                        <button type="button" class="calc-key key-fn" data-insert="atan(">tan⁻¹</button>
+                        <button type="button" class="calc-key key-fn" data-insert="^2">x²</button>
+                        <button type="button" class="calc-key key-fn" data-insert="^3">x³</button>
+
+                        <button type="button" class="calc-key key-fn" data-insert="^" data-key="^">xʸ</button>
+                        <button type="button" class="calc-key key-fn" data-insert="sqrt(">√</button>
+                        <button type="button" class="calc-key key-fn" data-insert="cbrt(">∛</button>
+                        <button type="button" class="calc-key key-fn" data-insert="!" data-key="!">n!</button>
+                        <button type="button" class="calc-key key-fn" data-insert="π">π</button>
+
+                        <button type="button" class="calc-key key-fn" data-insert="e">e</button>
+                        <button type="button" class="calc-key key-fn" data-insert="(" data-key="(">(</button>
+                        <button type="button" class="calc-key key-fn" data-insert=")" data-key=")">)</button>
+                        <button type="button" class="calc-key key-fn" data-action="negate">±</button>
+                        <button type="button" class="calc-key key-fn" data-insert="%" data-key="%">%</button>
+                    </div>
+
+                    <!-- Primary Standard Keypad -->
+                    <div id="std-keypad" class="std-keypad">
+                        <button type="button" class="calc-key key-clear" data-action="clear" data-key="Escape">AC</button>
+                        <button type="button" class="calc-key key-action" data-action="delete" data-key="Backspace">DEL</button>
+                        <button type="button" class="calc-key key-action" data-insert="%" data-key="%">%</button>
+                        <button type="button" class="calc-key key-op" data-insert="÷" data-key="/">÷</button>
+
+                        <button type="button" class="calc-key key-num" data-insert="7" data-key="7">7</button>
+                        <button type="button" class="calc-key key-num" data-insert="8" data-key="8">8</button>
+                        <button type="button" class="calc-key key-num" data-insert="9" data-key="9">9</button>
+                        <button type="button" class="calc-key key-op" data-insert="×" data-key="*">×</button>
+
+                        <button type="button" class="calc-key key-num" data-insert="4" data-key="4">4</button>
+                        <button type="button" class="calc-key key-num" data-insert="5" data-key="5">5</button>
+                        <button type="button" class="calc-key key-num" data-insert="6" data-key="6">6</button>
+                        <button type="button" class="calc-key key-op" data-insert="-" data-key="-">−</button>
+
+                        <button type="button" class="calc-key key-num" data-insert="1" data-key="1">1</button>
+                        <button type="button" class="calc-key key-num" data-insert="2" data-key="2">2</button>
+                        <button type="button" class="calc-key key-num" data-insert="3" data-key="3">3</button>
+                        <button type="button" class="calc-key key-op" data-insert="+" data-key="+">+</button>
+
+                        <button type="button" class="calc-key key-action" data-action="negate">±</button>
+                        <button type="button" class="calc-key key-num" data-insert="0" data-key="0">0</button>
+                        <button type="button" class="calc-key key-num" data-insert="." data-key=".">.</button>
+                        <button type="button" class="calc-key key-equals" data-action="equals" data-key="Enter">=</button>
+                    </div>
+                </div>
+
+                <!-- Interactive Paper-Tape History -->
+                <aside class="panel tape-panel" aria-label="Calculation History Tape">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Paper Tape</h2>
+                            <p class="panel-sub">Click any result to reuse &bull; Add notes inline</p>
+                        </div>
+                        <div class="tape-actions">
+                            <button type="button" id="btn-tape-copy" class="btn-tactile btn-xs" title="Copy Tape"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <button type="button" id="btn-tape-export" class="btn-tactile btn-xs" title="Export .txt"><i class="fa-solid fa-download"></i> .txt</button>
+                            <button type="button" id="btn-tape-clear" class="btn-tactile btn-xs" title="Clear Tape"><i class="fa-regular fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                    <div id="tape-list" class="tape-list"></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- MODULE 2: CalcPad Natural-Language Smart Math Scratchpad -->
+        <section id="mode-calcpad" class="calc-section">
+            <div class="panel">
+                <div class="panel-header wrap-header">
+                    <div>
+                        <h2 class="panel-title">CalcPad — Natural-Language Math Scratchpad</h2>
+                        <p class="panel-sub">Assign variables (<code>tax = 22% of salary</code>), convert units (<code>120 km in miles</code>), or aggregate (<code>sum</code>, <code>avg</code>).</p>
+                    </div>
+                    <div class="preset-bar">
+                        <span class="preset-label">Presets:</span>
+                        <button type="button" class="btn-tactile btn-xs preset-chip" data-preset="invoice">Freelance Invoice</button>
+                        <button type="button" class="btn-tactile btn-xs preset-chip" data-preset="trip">Trip Split</button>
+                        <button type="button" class="btn-tactile btn-xs preset-chip" data-preset="saas">SaaS MRR</button>
+                        <button type="button" id="btn-calcpad-copy" class="btn-tactile btn-xs"><i class="fa-regular fa-copy"></i> Copy Results</button>
+                        <button type="button" id="btn-calcpad-clear" class="btn-tactile btn-xs"><i class="fa-regular fa-trash-can"></i> Clear</button>
+                    </div>
+                </div>
+
+                <div class="calcpad-grid">
+                    <div class="calcpad-editor-wrap">
+                        <div class="calcpad-col-head">EXPRESSION / NOTES</div>
+                        <textarea id="calcpad-input" class="calcpad-textarea" spellcheck="false" placeholder="Type natural math, e.g.&#10;salary = 8500&#10;tax = 22% of salary&#10;net = salary - tax"></textarea>
+                    </div>
+                    <div class="calcpad-gutter-wrap">
+                        <div class="calcpad-col-head">LIVE READOUT (CLICK TO COPY)</div>
+                        <div id="calcpad-output" class="calcpad-output" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="calcpad-footer">
+                    <span id="calcpad-lines-count" class="mono-muted">0 lines evaluated</span>
+                    <div class="calcpad-sum-pill">
+                        <span>Numeric Lines Sum:</span>
+                        <strong id="calcpad-total" class="mono-accent">0</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 3: Percentage Calculator -->
+        <section id="mode-percent" class="calc-section">
+            <div class="triple-grid">
+                <div class="panel">
+                    <h2 class="panel-title">What is X% of Y?</h2>
+                    <p class="panel-sub">Instant percentage value of a number</p>
+                    <div class="inline-eq">
+                        <span>What is</span>
+                        <input type="number" id="pct1-x" class="field-input compact-input" value="15" step="any" aria-label="Percentage X">
+                        <span>% of</span>
+                        <input type="number" id="pct1-y" class="field-input compact-input" value="240" step="any" aria-label="Base value Y">
+                    </div>
+                    <div class="readout-box">
+                        <div class="readout-label">Result</div>
+                        <div id="pct1-out" class="readout-value">36</div>
+                        <div id="pct1-steps" class="formula-step"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2 class="panel-title">X is what % of Y?</h2>
+                    <p class="panel-sub">Find the percentage ratio between two numbers</p>
+                    <div class="inline-eq">
+                        <input type="number" id="pct2-x" class="field-input compact-input" value="45" step="any" aria-label="Part X">
+                        <span>is what % of</span>
+                        <input type="number" id="pct2-y" class="field-input compact-input" value="180" step="any" aria-label="Whole Y">
+                    </div>
+                    <div class="readout-box">
+                        <div class="readout-label">Percentage</div>
+                        <div id="pct2-out" class="readout-value">25%</div>
+                        <div id="pct2-steps" class="formula-step"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2 class="panel-title">% Increase / Decrease</h2>
+                    <p class="panel-sub">Relative change from an initial to final value</p>
+                    <div class="inline-eq">
+                        <span>From</span>
+                        <input type="number" id="pct3-x" class="field-input compact-input" value="120" step="any" aria-label="Initial value">
+                        <span>to</span>
+                        <input type="number" id="pct3-y" class="field-input compact-input" value="150" step="any" aria-label="New value">
+                    </div>
+                    <div class="readout-box">
+                        <div class="readout-label">Change (<span id="pct3-type">Increase</span>)</div>
+                        <div id="pct3-out" class="readout-value">+25%</div>
+                        <div id="pct3-steps" class="formula-step"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 4: Loan & EMI Analyzer -->
+        <section id="mode-emi" class="calc-section">
+            <div class="two-col-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Loan &amp; EMI Analyzer</h2>
+                            <p class="panel-sub">Interactive sliders, prepayment simulation &amp; schedule</p>
+                        </div>
+                        <select id="emi-currency" class="field-select compact-select" aria-label="Currency">
+                            <option value="$">$ USD</option>
+                            <option value="₹">₹ INR</option>
+                            <option value="€">€ EUR</option>
+                            <option value="£">£ GBP</option>
+                        </select>
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-top">
+                            <label for="emi-principal">Loan Amount</label>
+                            <input type="number" id="emi-principal" class="field-input num-pill" value="500000" min="1000" step="1000">
+                        </div>
+                        <input type="range" id="emi-principal-range" class="studio-range" min="10000" max="10000000" step="10000" value="500000">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-top">
+                            <label for="emi-rate">Interest Rate (% p.a.)</label>
+                            <input type="number" id="emi-rate" class="field-input num-pill" value="8.5" min="0" max="40" step="0.1">
+                        </div>
+                        <input type="range" id="emi-rate-range" class="studio-range" min="0.5" max="25" step="0.1" value="8.5">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-top">
+                            <label for="emi-tenure">Tenure (Years)</label>
+                            <input type="number" id="emi-tenure" class="field-input num-pill" value="15" min="1" max="40" step="1">
+                        </div>
+                        <input type="range" id="emi-tenure-range" class="studio-range" min="1" max="35" step="1" value="15">
+                    </div>
+
+                    <div class="slider-group prepay-box">
+                        <div class="slider-top">
+                            <label for="emi-extra"><i class="fa-solid fa-bolt"></i> Extra Monthly Prepayment</label>
+                            <input type="number" id="emi-extra" class="field-input num-pill" value="0" min="0" step="50">
+                        </div>
+                        <input type="range" id="emi-extra-range" class="studio-range" min="0" max="50000" step="100" value="0">
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="emi-metrics-row">
+                        <div class="metric-tile accent-tile">
+                            <span class="metric-k">Monthly EMI</span>
+                            <strong id="emi-monthly-out" class="metric-v">--</strong>
+                        </div>
+                        <div class="metric-tile">
+                            <span class="metric-k">Total Interest</span>
+                            <strong id="emi-interest-out" class="metric-v">--</strong>
+                        </div>
+                        <div class="metric-tile">
+                            <span class="metric-k">Total Payment</span>
+                            <strong id="emi-total-out" class="metric-v">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="donut-wrap">
+                        <svg class="donut-svg" viewBox="0 0 140 140" aria-label="Principal vs Interest Breakdown">
+                            <circle class="donut-track" cx="70" cy="70" r="52" />
+                            <circle id="emi-donut-interest" class="donut-seg-interest" cx="70" cy="70" r="52" />
+                            <circle id="emi-donut-principal" class="donut-seg-principal" cx="70" cy="70" r="52" />
+                            <text x="70" y="66" text-anchor="middle" class="donut-center-val" id="emi-donut-pct">--%</text>
+                            <text x="70" y="84" text-anchor="middle" class="donut-center-lbl">PRINCIPAL</text>
+                        </svg>
+                        <div class="donut-legend">
+                            <div class="legend-item">
+                                <span class="legend-swatch swatch-principal"></span>
+                                <div>
+                                    <div class="legend-name">Principal</div>
+                                    <strong id="emi-legend-principal" class="mono-val">--</strong>
+                                </div>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-swatch swatch-interest"></span>
+                                <div>
+                                    <div class="legend-name">Total Interest</div>
+                                    <strong id="emi-legend-interest" class="mono-val">--</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="emi-prepay-card" class="prepay-impact" hidden>
+                        <div class="prepay-badge"><i class="fa-solid fa-piggy-bank"></i> Prepayment Impact</div>
+                        <div class="prepay-stats">
+                            <div><span>Time Saved</span><strong id="emi-months-saved">--</strong></div>
+                            <div><span>Interest Saved</span><strong id="emi-interest-saved" class="good-text">--</strong></div>
+                            <div><span>New Payoff</span><strong id="emi-new-tenure">--</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="emi-schedule-actions">
+                        <button type="button" id="btn-emi-toggle-schedule" class="btn-tactile"><i class="fa-solid fa-table"></i> Amortization Schedule</button>
+                        <select id="emi-schedule-view-mode" class="field-select compact-select" aria-label="Schedule View">
+                            <option value="yearly">Yearly Summary</option>
+                            <option value="monthly">Monthly Rows</option>
+                        </select>
+                        <button type="button" id="btn-emi-export-csv" class="btn-tactile"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+                    </div>
+
+                    <div id="emi-schedule-wrap" class="schedule-wrap" hidden>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Period</th>
+                                    <th>Payment</th>
+                                    <th>Principal</th>
+                                    <th>Interest</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="emi-schedule-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 5: Unit Converter -->
+        <section id="mode-unit" class="calc-section">
+            <div class="panel">
+                <div class="panel-header wrap-header">
+                    <div>
+                        <h2 class="panel-title">8-Category Unit Converter</h2>
+                        <p class="panel-sub">Bidirectional instant conversion + All Equivalents live grid</p>
+                    </div>
+                    <div id="unit-cats" class="pill-bar" role="group" aria-label="Unit Categories">
+                        <button type="button" class="btn-tactile btn-xs unit-cat-btn active" data-cat="length">Length</button>
+                        <button type="button" class="btn-tactile btn-xs unit-cat-btn" data-cat="weight">Weight</button>
+                        <button type="button" class="btn-tactile btn-xs unit-cat-btn" data-cat="temperature">Temperature</button>
+                        <button type="button" class="btn-tactile btn-xs unit-cat-btn" data-cat="area">Area</button>
+                        <button type="button" class="btn-tactile btn-xs unit-cat-btn" data-cat="volume">Volume</button>
+                        <button type="button" class="btn-tactile btn-xs unit-cat-btn" data-cat="speed">Speed</button>
+                        <button type="button" class="btn-tactile btn-xs unit-cat-btn" data-cat="data">Data</button>
+                        <button type="button" class="btn-tactile btn-xs unit-cat-btn" data-cat="time">Time</button>
+                    </div>
+                </div>
+
+                <div class="unit-converter-row">
+                    <div class="unit-box">
+                        <label for="unit-input" class="field-label">From</label>
+                        <input type="number" id="unit-input" class="field-input big-num" value="1" step="any">
+                        <select id="unit-from" class="field-select"></select>
+                    </div>
+
+                    <button type="button" id="btn-unit-swap" class="btn-tactile swap-btn" title="Swap Units" aria-label="Swap Units">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    </button>
+
+                    <div class="unit-box">
+                        <label for="unit-output" class="field-label">To</label>
+                        <input type="number" id="unit-output" class="field-input big-num" step="any">
+                        <select id="unit-to" class="field-select"></select>
+                    </div>
+                </div>
+
+                <div class="subhead-row">
+                    <h3>All Equivalents</h3>
+                    <span class="mono-muted">Click any card to copy</span>
+                </div>
+                <div id="unit-all-grid" class="equiv-grid"></div>
+            </div>
+        </section>
+
+        <!-- MODULE 6: Date & Age Calculator -->
+        <section id="mode-date" class="calc-section">
+            <div class="panel">
+                <div class="panel-header wrap-header">
+                    <div>
+                        <h2 class="panel-title">Date &amp; Age Calculator</h2>
+                        <p class="panel-sub">Business days, birthday countdown &amp; date offset arithmetic</p>
+                    </div>
+                    <div class="segmented-control" role="tablist">
+                        <button type="button" class="seg-btn subtab-btn active" data-subtab="diff">Date Difference</button>
+                        <button type="button" class="seg-btn subtab-btn" data-subtab="age">Age &amp; Birthday</button>
+                        <button type="button" class="seg-btn subtab-btn" data-subtab="add">Add / Subtract Days</button>
+                    </div>
+                </div>
+
+                <!-- Subtab 1: Date Difference -->
+                <div id="date-panel-diff" class="subtab-panel active">
+                    <div class="date-input-row">
+                        <div class="field-group">
+                            <label for="date-start" class="field-label">Start Date</label>
+                            <input type="date" id="date-start" class="field-input">
+                        </div>
+                        <button type="button" id="btn-date-swap" class="btn-tactile swap-btn" title="Swap Dates" aria-label="Swap Dates">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                        </button>
+                        <div class="field-group">
+                            <label for="date-end" class="field-label">End Date</label>
+                            <input type="date" id="date-end" class="field-input">
+                        </div>
+                    </div>
+                    <div class="stats-four-grid">
+                        <div class="metric-tile accent-tile"><span class="metric-k">Total Days</span><strong id="date-diff-days" class="metric-v">--</strong></div>
+                        <div class="metric-tile"><span class="metric-k">Exact Breakdown</span><strong id="date-diff-ymd" class="metric-v sm-v">--</strong></div>
+                        <div class="metric-tile"><span class="metric-k">Weekdays (Mon–Fri)</span><strong id="date-diff-weekdays" class="metric-v">--</strong></div>
+                        <div class="metric-tile"><span class="metric-k">Weeks &amp; Weekends</span><strong id="date-diff-weeks" class="metric-v sm-v">--</strong><span id="date-diff-weekends" class="mono-muted"></span></div>
+                    </div>
+                </div>
+
+                <!-- Subtab 2: Age & Next Birthday -->
+                <div id="date-panel-age" class="subtab-panel">
+                    <div class="date-input-row">
+                        <div class="field-group">
+                            <label for="age-dob" class="field-label">Date of Birth</label>
+                            <input type="date" id="age-dob" class="field-input">
+                        </div>
+                        <div class="field-group">
+                            <label for="age-ref" class="field-label">Calculate Age On</label>
+                            <input type="date" id="age-ref" class="field-input">
+                        </div>
+                    </div>
+                    <div class="stats-four-grid">
+                        <div class="metric-tile accent-tile"><span class="metric-k">Exact Age</span><strong id="age-exact" class="metric-v sm-v">--</strong></div>
+                        <div class="metric-tile"><span class="metric-k">Total Days Lived</span><strong id="age-days-lived" class="metric-v">--</strong></div>
+                        <div class="metric-tile"><span class="metric-k">Born On</span><strong id="age-born-day" class="metric-v sm-v">--</strong></div>
+                        <div class="metric-tile"><span class="metric-k">Next Birthday</span><strong id="age-next-bday" class="metric-v sm-v">--</strong><span id="age-next-bday-day" class="mono-muted"></span></div>
+                    </div>
+                </div>
+
+                <!-- Subtab 3: Add / Subtract Days -->
+                <div id="date-panel-add" class="subtab-panel">
+                    <div class="add-date-grid">
+                        <div class="field-group">
+                            <label for="date-base" class="field-label">Base Date</label>
+                            <input type="date" id="date-base" class="field-input">
+                        </div>
+                        <div class="field-group">
+                            <label for="date-op" class="field-label">Operation</label>
+                            <select id="date-op" class="field-select">
+                                <option value="add">Add (+)</option>
+                                <option value="sub">Subtract (−)</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="date-amount" class="field-label">Amount</label>
+                            <input type="number" id="date-amount" class="field-input" value="30" min="0" step="1">
+                        </div>
+                        <div class="field-group">
+                            <label for="date-unit" class="field-label">Unit</label>
+                            <select id="date-unit" class="field-select">
+                                <option value="days">Days</option>
+                                <option value="weeks">Weeks</option>
+                                <option value="months">Months</option>
+                                <option value="years">Years</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="readout-box">
+                        <div class="readout-label">Resulting Date</div>
+                        <div id="date-add-result" class="readout-value">--</div>
+                        <div id="date-add-weekday" class="formula-step"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 7: BMI & TDEE Health Metrics -->
+        <section id="mode-bmi" class="calc-section">
+            <div class="two-col-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">BMI &amp; Calorie (TDEE)</h2>
+                            <p class="panel-sub">WHO Body Mass Index + Mifflin-St Jeor metabolic rate</p>
+                        </div>
+                        <div class="segmented-control" role="group" aria-label="Unit System">
+                            <button type="button" id="btn-bmi-metric" class="seg-btn active">Metric</button>
+                            <button type="button" id="btn-bmi-imperial" class="seg-btn">Imperial</button>
+                        </div>
+                    </div>
+
+                    <div id="bmi-metric-fields" class="two-input-row">
+                        <div class="field-group">
+                            <label for="bmi-weight-kg" class="field-label">Weight (kg)</label>
+                            <input type="number" id="bmi-weight-kg" class="field-input" value="70" min="1" step="0.1">
+                        </div>
+                        <div class="field-group">
+                            <label for="bmi-height-cm" class="field-label">Height (cm)</label>
+                            <input type="number" id="bmi-height-cm" class="field-input" value="175" min="30" step="0.5">
+                        </div>
+                    </div>
+
+                    <div id="bmi-imperial-fields" class="three-input-row" hidden>
+                        <div class="field-group">
+                            <label for="bmi-weight-lb" class="field-label">Weight (lb)</label>
+                            <input type="number" id="bmi-weight-lb" class="field-input" value="154" min="1" step="0.5">
+                        </div>
+                        <div class="field-group">
+                            <label for="bmi-height-ft" class="field-label">Feet</label>
+                            <input type="number" id="bmi-height-ft" class="field-input" value="5" min="1" max="8" step="1">
+                        </div>
+                        <div class="field-group">
+                            <label for="bmi-height-in" class="field-label">Inches</label>
+                            <input type="number" id="bmi-height-in" class="field-input" value="9" min="0" max="11.9" step="0.5">
+                        </div>
+                    </div>
+
+                    <div class="divider-label">Optional BMR &amp; Daily Calorie Inputs</div>
+                    <div class="three-input-row">
+                        <div class="field-group">
+                            <label for="bmi-age" class="field-label">Age (years)</label>
+                            <input type="number" id="bmi-age" class="field-input" value="28" min="10" max="120">
+                        </div>
+                        <div class="field-group">
+                            <label for="bmi-sex" class="field-label">Sex</label>
+                            <select id="bmi-sex" class="field-select">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="bmi-activity" class="field-label">Activity</label>
+                            <select id="bmi-activity" class="field-select">
+                                <option value="1.2">Sedentary (1.2×)</option>
+                                <option value="1.375">Light (1.375×)</option>
+                                <option value="1.55" selected>Moderate (1.55×)</option>
+                                <option value="1.725">Very Active (1.725×)</option>
+                                <option value="1.9">Athlete (1.9×)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="bmi-hero-readout">
+                        <div>
+                            <span class="metric-k">Body Mass Index</span>
+                            <div class="bmi-score-line">
+                                <strong id="bmi-value" class="bmi-big">22.9</strong>
+                                <span id="bmi-category" class="status-badge">Normal</span>
+                            </div>
+                        </div>
+                        <div class="healthy-box">
+                            <span class="metric-k">Healthy Weight Range</span>
+                            <strong id="bmi-healthy-range" class="mono-val">--</strong>
+                        </div>
+                    </div>
+
+                    <!-- Animated WHO BMI Spectrum Gauge -->
+                    <div class="bmi-gauge-wrap">
+                        <div class="bmi-spectrum">
+                            <div class="seg-under" title="Underweight < 18.5"></div>
+                            <div class="seg-normal" title="Normal 18.5 - 24.9"></div>
+                            <div class="seg-over" title="Overweight 25 - 29.9"></div>
+                            <div class="seg-obese" title="Obese 30+"></div>
+                            <div id="bmi-marker" class="bmi-marker" style="left: 42%;"></div>
+                        </div>
+                        <div class="bmi-scale-labels">
+                            <span>12</span><span>18.5</span><span>25</span><span>30</span><span>42+</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-four-grid tdee-grid">
+                        <div class="metric-tile"><span class="metric-k">BMR (Rest)</span><strong id="tdee-bmr" class="metric-v sm-v">--</strong></div>
+                        <div class="metric-tile accent-tile"><span class="metric-k">Maintain (TDEE)</span><strong id="tdee-maintain" class="metric-v sm-v">--</strong></div>
+                        <div class="metric-tile"><span class="metric-k">Mild Loss (-500)</span><strong id="tdee-cut" class="metric-v sm-v">--</strong></div>
+                        <div class="metric-tile"><span class="metric-k">Mild Gain (+300)</span><strong id="tdee-gain" class="metric-v sm-v">--</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 8: Discount Calculator -->
+        <section id="mode-discount" class="calc-section">
+            <div class="two-col-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Commercial Discount Calculator</h2>
+                            <p class="panel-sub">Supports stacked promo codes &amp; sales tax</p>
+                        </div>
+                        <select id="disc-currency" class="field-select compact-select" aria-label="Currency">
+                            <option value="$">$ USD</option>
+                            <option value="₹">₹ INR</option>
+                            <option value="€">€ EUR</option>
+                            <option value="£">£ GBP</option>
+                        </select>
+                    </div>
+
+                    <div class="two-input-row">
+                        <div class="field-group">
+                            <label for="disc-price" class="field-label">Original Price</label>
+                            <input type="number" id="disc-price" class="field-input" value="120" min="0" step="any">
+                        </div>
+                        <div class="field-group">
+                            <label for="disc-percent" class="field-label">Discount (%)</label>
+                            <input type="number" id="disc-percent" class="field-input" value="25" min="0" max="100" step="any">
+                        </div>
+                    </div>
+
+                    <div class="two-input-row">
+                        <div class="field-group">
+                            <label for="disc-extra" class="field-label">Extra Promo Discount (%)</label>
+                            <input type="number" id="disc-extra" class="field-input" value="10" min="0" max="100" step="any">
+                        </div>
+                        <div class="field-group">
+                            <label for="disc-tax" class="field-label">Sales Tax / GST (%)</label>
+                            <input type="number" id="disc-tax" class="field-input" value="0" min="0" max="100" step="any">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="emi-metrics-row">
+                        <div class="metric-tile accent-tile"><span class="metric-k">Final Price</span><strong id="disc-final" class="metric-v">--</strong></div>
+                        <div class="metric-tile"><span class="metric-k">Total Saved</span><strong id="disc-saved" class="metric-v good-text">--</strong></div>
+                        <div class="metric-tile"><span class="metric-k">Effective Off</span><strong id="disc-effective" class="metric-v">--</strong></div>
+                    </div>
+                    <div class="readout-box">
+                        <div class="readout-label">Step-by-Step Breakdown</div>
+                        <div id="disc-steps" class="formula-step"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 9: Programmer Base Converter -->
+        <section id="mode-base" class="calc-section">
+            <div class="panel">
+                <div class="panel-header wrap-header">
+                    <div>
+                        <h2 class="panel-title">Programmer Base Converter &amp; Bit Strip</h2>
+                        <p class="panel-sub">Live synchronized DEC / HEX / BIN / OCT with clickable hardware bit switches</p>
+                    </div>
+                    <div class="base-controls">
+                        <div class="segmented-control" role="group" aria-label="Bit Width">
+                            <button type="button" id="btn-base-16" class="seg-btn">16-BIT</button>
+                            <button type="button" id="btn-base-32" class="seg-btn active">32-BIT</button>
+                        </div>
+                        <button type="button" id="btn-bit-shl" class="btn-tactile btn-xs" title="Shift Left">&lt;&lt; 1</button>
+                        <button type="button" id="btn-bit-shr" class="btn-tactile btn-xs" title="Shift Right">&gt;&gt; 1</button>
+                        <button type="button" id="btn-bit-not" class="btn-tactile btn-xs" title="Bitwise NOT">~NOT</button>
+                        <button type="button" id="btn-bit-clear" class="btn-tactile btn-xs">Clear</button>
+                    </div>
+                </div>
+
+                <div class="two-input-row base-fields-grid">
+                    <div class="field-group">
+                        <div class="label-between">
+                            <label for="base-dec" class="field-label">DEC (Unsigned)</label>
+                            <span id="base-signed-readout" class="mono-muted">Signed: 0</span>
+                        </div>
+                        <input type="text" id="base-dec" class="field-input mono-input" value="42" inputmode="numeric">
+                    </div>
+                    <div class="field-group">
+                        <label for="base-hex" class="field-label">HEX (Base 16)</label>
+                        <input type="text" id="base-hex" class="field-input mono-input" value="2A">
+                    </div>
+                    <div class="field-group">
+                        <label for="base-oct" class="field-label">OCT (Base 8)</label>
+                        <input type="text" id="base-oct" class="field-input mono-input" value="52">
+                    </div>
+                    <div class="field-group">
+                        <label for="base-bin" class="field-label">BIN (Base 2)</label>
+                        <input type="text" id="base-bin" class="field-input mono-input" value="101010">
+                    </div>
+                </div>
+
+                <div class="subhead-row">
+                    <h3>Interactive Bit Register</h3>
+                    <span class="mono-muted">Click any bit to toggle 0 / 1</span>
+                </div>
+                <div id="bit-strip" class="bit-strip" aria-label="Interactive Bit Toggle Strip"></div>
+            </div>
+        </section>
+
+        <!-- Swiss Editorial Technical Specification Sheet -->
+        <section class="spec-sheet reveal-3" aria-label="Technical Specification Sheet">
+            <div class="spec-topbar">
+                <div class="spec-author">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Engineered &amp; Verified by <strong>Corelume Tools Engineering Team</strong></span>
+                </div>
+                <div class="spec-meta">
+                    <time datetime="2026-12-11">Updated: December 2026</time>
+                    <span class="verified-pill">100% Client-Side Verified</span>
+                </div>
+            </div>
+
+            <div class="spec-upper-grid">
+                <div class="spec-def">
+                    <h2>Technical Overview — Omni Calculator</h2>
+                    <p>Omni Calculator is a fast, hardware-inspired, 9-in-1 client-side calculation suite built for everyday arithmetic, scientific equations, multi-line CalcPad math notes, loan amortization modeling, unit conversions, health metrics, and developer base inspection.</p>
+                    <div class="bench-grid">
+                        <div class="bench-tile">
+                            <strong>9-in-1</strong>
+                            <span>Calc Modules</span>
+                        </div>
+                        <div class="bench-tile">
+                            <strong>0ms</strong>
+                            <span>Eval Latency</span>
+                        </div>
+                        <div class="bench-tile">
+                            <strong>100%</strong>
+                            <span>Client-Side</span>
+                        </div>
+                        <div class="bench-tile">
+                            <strong>0</strong>
+                            <span>Server Uploads</span>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="takeaways-box">
+                    <h3><i class="fa-solid fa-bolt"></i> Key Architecture Highlights</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i><span>Safe recursive-descent expression parser (no dynamic code evaluation) supporting DEG/RAD trig, logs, powers, roots, and factorials.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Soulver-style CalcPad evaluates variables, inline unit conversions, percentages, and multi-line <code>sum</code>/<code>avg</code> in real time.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Loan &amp; EMI analyzer visualizes principal vs. interest, models extra monthly prepayments, and exports CSV schedules.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Programmer Base converter synchronizes DEC, HEX, BIN, and OCT with clickable 16-bit and 32-bit registers.</span></li>
+                    </ul>
+                </aside>
+            </div>
+
+            <h3 class="spec-subhead">Module &amp; Capability Matrix</h3>
+            <div class="table-scroll">
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th>Omni Calculator</th>
+                            <th>Standard Web Calculators</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Expression Engine</td>
+                            <td class="cell-good">Safe recursive-descent parser + live preview</td>
+                            <td>Single-operator sequential only</td>
+                        </tr>
+                        <tr>
+                            <td>Natural Math Scratchpad</td>
+                            <td class="cell-good">CalcPad with variables, units &amp; aggregates</td>
+                            <td>Not included</td>
+                        </tr>
+                        <tr>
+                            <td>Paper Tape History</td>
+                            <td class="cell-good">Click-to-reuse, inline notes &amp; .txt export</td>
+                            <td>Ephemeral or missing</td>
+                        </tr>
+                        <tr>
+                            <td>Loan &amp; EMI Modeling</td>
+                            <td class="cell-good">SVG Donut, prepayment simulator &amp; CSV table</td>
+                            <td>Basic monthly EMI number only</td>
+                        </tr>
+                        <tr>
+                            <td>Developer Bitwise Tools</td>
+                            <td class="cell-good">DEC/HEX/BIN/OCT + interactive 32-bit strip</td>
+                            <td>Separate tool required</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="spec-subhead">Frequently Asked Questions</h3>
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>What calculation modes are included in Omni Calculator?</summary>
+                    <p>Omni Calculator integrates 9 calculation modules in one hardware-inspired workspace: Standard &amp; Scientific calculator, CalcPad natural-language math scratchpad, Percentage solver, Loan &amp; EMI analyzer with amortization schedule, 8-category Unit Converter, Date &amp; Age calculator, BMI &amp; TDEE health metrics, Discount calculator, and Programmer Base (DEC/HEX/BIN/OCT) converter.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How does the CalcPad natural-language math scratchpad work?</summary>
+                    <p>CalcPad lets you type multi-line math notes like <code>salary = 8500</code>, <code>tax = 22% of salary</code>, <code>120 km in miles</code>, or <code>sum</code>, and calculates aligned results on every keystroke using a safe client-side expression engine.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I simulate loan prepayments and export the EMI amortization table?</summary>
+                    <p>Yes. The Loan &amp; EMI module includes an Extra Monthly Prepayment input that calculates exact months saved and interest saved, an animated Principal vs. Interest SVG donut chart, and an expandable amortization schedule with one-click CSV export.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does Omni Calculator run locally and protect my data?</summary>
+                    <p>Yes. All calculations, scratchpad notes, and history tape entries run 100% client-side inside your browser without transmitting inputs to any server.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cross-Linking & Legal Footer -->
+    <footer class="studio-footer">
+        <div class="footer-inner">
+            <div class="footer-suite">
+                <strong>Corelume Tools Suite:</strong>
+                <a href="https://calculator.corelumetech.in/">Calculator</a>
+                <a href="https://color-generator.corelumetech.in/">Color Generator</a>
+                <a href="https://dev-tools.corelumetech.in/">Dev Tools</a>
+                <a href="https://password-generator.corelumetech.in/">Password Generator</a>
+                <a href="https://qr-generator.corelumetech.in/">QR Generator</a>
+                <a href="https://text-tools.corelumetech.in/">Text Tools</a>
+            </div>
+            <div class="footer-links">
+                <a href="#about" class="open-legal-modal" data-tab="about">About</a>
+                <span>&bull;</span>
+                <a href="#privacy" class="open-legal-modal" data-tab="privacy">Privacy Policy</a>
+                <span>&bull;</span>
+                <a href="#terms" class="open-legal-modal" data-tab="terms">Terms of Service</a>
+                <span>&bull;</span>
+                <a href="#contact" class="open-legal-modal" data-tab="contact">Contact Support</a>
+                <span>&bull;</span>
+                <a href="https://calculator.corelumetech.in/llms.txt" target="_blank" rel="noopener">llms.txt</a>
+            </div>
+            <p class="footer-copy">&copy; 2024&ndash;2026 <strong>Corelume Tech</strong>. All rights reserved. 100% Client-Side Processing &bull; No Server Storage &bull; Private &amp; Secure.</p>
         </div>
-        <div style="margin-bottom: 16px; font-size: 0.85rem; color: #94a3b8;">
-            <a href="#about" class="open-legal-modal" data-tab="about" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">About</a> &bull;
-            <a href="#privacy" class="open-legal-modal" data-tab="privacy" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Privacy Policy</a> &bull;
-            <a href="#terms" class="open-legal-modal" data-tab="terms" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Terms of Service</a> &bull;
-            <a href="#contact" class="open-legal-modal" data-tab="contact" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Contact Support</a> &bull;
-            <a href="https://calculator.corelumetech.in/llms.txt" target="_blank" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">llms.txt</a>
-        </div>
-        <p style="margin: 0; font-size: 0.8rem; color: #64748b;">
-            &copy; 2024&ndash;2026 <strong>Corelume Tech</strong>. All rights reserved. 100% Client-Side Processing &bull; No Server Storage &bull; Private & Secure.
-        </p>
     </footer>
 
-        </main>
+    <!-- Non-blocking Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="shortcuts-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" hidden>
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+                <button type="button" id="shortcuts-modal-close" class="modal-close" aria-label="Close Shortcuts">&times;</button>
+            </div>
+            <div class="shortcut-list">
+                <div class="shortcut-row"><span>Standard / Sci Keys</span><kbd>0–9  +  -  *  /  ^  (  )  .  %</kbd></div>
+                <div class="shortcut-row"><span>Evaluate Equation</span><kbd>Enter</kbd> or <kbd>=</kbd></div>
+                <div class="shortcut-row"><span>Delete Last Token</span><kbd>Backspace</kbd></div>
+                <div class="shortcut-row"><span>Clear Display (AC)</span><kbd>Esc</kbd></div>
+                <div class="shortcut-row"><span>Switch Modes (1–9)</span><kbd>Alt + 1..9</kbd></div>
+                <div class="shortcut-row"><span>Toggle Light / Dark Theme</span><kbd>T</kbd></div>
+                <div class="shortcut-row"><span>Open / Close Shortcuts</span><kbd>?</kbd></div>
+            </div>
+        </div>
     </div>
+
+    <!-- Legal & Transparency Modal -->
+    <div id="legal-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Legal and Support Information" hidden>
+        <div class="modal-card modal-wide">
+            <div class="modal-head">
+                <div class="legal-tabs">
+                    <button type="button" id="tab-about" class="legal-tab-btn active">About Us</button>
+                    <button type="button" id="tab-privacy" class="legal-tab-btn">Privacy Policy</button>
+                    <button type="button" id="tab-terms" class="legal-tab-btn">Terms of Service</button>
+                    <button type="button" id="tab-contact" class="legal-tab-btn">Contact</button>
+                </div>
+                <button type="button" id="legal-modal-close" class="modal-close" aria-label="Close Modal">&times;</button>
+            </div>
+
+            <div id="content-about" class="legal-content">
+                <h3>About Corelume Tools</h3>
+                <p>Corelume Tech creates fast, privacy-focused, 100% client-side web utility tools for developers, designers, writers, and power users worldwide.</p>
+                <p>Our mission is to provide fast, privacy-focused web utilities that never compromise your personal data. We keep all core utilities free and supported by non-intrusive advertising, while ensuring every calculation, conversion, and note executes directly inside your browser's local sandbox.</p>
+                <p>Engineered by Corelume Tech with modern web standards, zero tracking of user inputs, and sub-millisecond execution speeds.</p>
+            </div>
+
+            <div id="content-privacy" class="legal-content" hidden>
+                <h3>Privacy Policy (100% Client-Side Guarantee)</h3>
+                <p><strong>Effective Date:</strong> December 2026</p>
+                <p><strong>1. Zero Data Collection:</strong> We do not log, store, inspect, or transmit any numbers, equations, CalcPad notes, loan inputs, or health metrics you enter. All operations run strictly on your local device.</p>
+                <p><strong>2. Local Persistence:</strong> Optional preferences (such as Light/Dark theme, SFX toggle, and your Paper Tape history) are stored exclusively in your browser's localStorage and never leave your device.</p>
+                <p><strong>3. Advertising Disclosure:</strong> We display third-party advertisements to keep our utilities 100% free for everyone. Advertising partners may use standardized cookies to serve non-intrusive ads. Your calculations and inputs are never shared with or accessible to ad networks.</p>
+                <p>Questions? Contact us at <a href="mailto:contact@corelumetech.in">contact@corelumetech.in</a>.</p>
+            </div>
+
+            <div id="content-terms" class="legal-content" hidden>
+                <h3>Terms of Service</h3>
+                <p><strong>1. Free License:</strong> Corelume Tools provides all utilities free of charge for personal and commercial usage without requiring an account or subscription.</p>
+                <p><strong>2. As-Is Provision:</strong> Tools are provided on an "as-is" and "as-available" basis without warranties of any kind. Users should independently verify critical financial, engineering, or medical calculations.</p>
+                <p><strong>3. Acceptable Use:</strong> Users agree not to misuse or attempt automated denial-of-service against our static hosting infrastructure.</p>
+            </div>
+
+            <div id="content-contact" class="legal-content" hidden>
+                <h3>Contact Corelume Support</h3>
+                <p>Have feedback, feature requests, or questions regarding our suite of online tools? We'd love to hear from you.</p>
+                <p><strong>Official Email:</strong> <a href="mailto:contact@corelumetech.in">contact@corelumetech.in</a></p>
+                <p><strong>Developer Organization:</strong> Corelume Tech (<a href="https://corelumetech.in" target="_blank" rel="noopener">https://corelumetech.in</a>)</p>
+                <p><strong>Response Time:</strong> Typically within 24 to 48 business hours.</p>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
-
-<!-- Legal & Transparency Modal -->
-<div id="legal-modal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); z-index: 99999; justify-content: center; align-items: center; padding: 20px;">
-    <div style="background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; width: 100%; max-width: 700px; max-height: 85vh; overflow-y: auto; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); position: relative; color: #f8fafc;">
-        <button id="legal-modal-close" style="position: absolute; top: 18px; right: 20px; background: rgba(255, 255, 255, 0.1); border: none; color: #f8fafc; font-size: 1.2rem; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
-        <div style="display: flex; gap: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 15px; margin-bottom: 20px;">
-            <button id="tab-about" class="legal-tab-btn" style="background: none; border: none; color: #38bdf8; font-weight: 600; font-size: 1rem; cursor: pointer;">About Us</button>
-            <button id="tab-privacy" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Privacy Policy</button>
-            <button id="tab-terms" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Terms of Service</button>
-            <button id="tab-contact" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Contact</button>
-        </div>
-        <div id="content-about" class="legal-content">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">About Corelume Tools</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Corelume Tech creates fast, privacy-focused, 100% client-side web utility tools for developers, designers, writers, and power users worldwide.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Our mission is to provide fast, privacy-focused web utilities that never compromise your personal data. We keep all core utilities completely free and supported by non-intrusive advertising, while ensuring every calculation, conversion, string transformation, and password generation executes directly inside your browser's local sandbox.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;">Founded & engineered by Corelume Tech. Built with modern web standards, zero tracking cookies, and sub-millisecond execution speeds.</p>
-        </div>
-        <div id="content-privacy" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Privacy Policy (100% Client-Side Guarantee)</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>Effective Date:</strong> October 2026</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>1. Zero Data Collection:</strong> We do not log, store, inspect, or transmit any inputs, text, passwords, images, QR payloads, or files you process using our tools. All operations run strictly on your local device.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>2. Offline Processing:</strong> All algorithms execute within client-side JavaScript Web Workers and Canvas contexts without making outbound API requests containing your data.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>3. Client-Side Privacy: We do not log, profile, or sell your input data. All processed inputs remain in volatile browser memory.
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>4. Advertising Disclosure:</strong> We display third-party advertisements to keep our utilities 100% free for everyone. Advertising partners may use standardized cookies to serve non-intrusive ads. Your proprietary text, passwords, images, and calculations are never shared with or accessible to ad networks.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;">Questions? Contact our Data Protection Officer at <a href="mailto:contact@corelumetech.in" style="color: #38bdf8;">contact@corelumetech.in</a>.</p>
-        </div>
-        <div id="content-terms" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Terms of Service</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>1. Free License:</strong> Corelume Tools provides all utilities free of charge for personal and commercial usage without requiring an account or subscription.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>2. As-Is Provision:</strong> Tools are provided on an "as-is" and "as-available" basis without warranties of any kind. While we rigorously test all algorithms (such as WCAG contrast and cryptographic generators), users should independently verify critical calculations.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;"><strong>3. Acceptable Use:</strong> Users agree not to misuse or attempt automated denial-of-service against our static hosting infrastructure.</p>
-        </div>
-        <div id="content-contact" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Contact Corelume Support</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Have feedback, feature requests, or questions regarding our suite of online tools? We'd love to hear from you!</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 8px;"><strong>Official Email:</strong> <a href="mailto:contact@corelumetech.in" style="color: #38bdf8;">contact@corelumetech.in</a></p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 8px;"><strong>Developer Organization:</strong> Corelume Tech (https://corelumetech.in)</p>
-            <p style="color: #cbd5e1; line-height: 1.6;"><strong>Response Time:</strong> Typically within 24 to 48 business hours.</p>
-        </div>
-    </div>
-</div>
-<script>
-(function() {
-    function initLegalModal() {
-        const modal = document.getElementById('legal-modal');
-        const closeBtn = document.getElementById('legal-modal-close');
-        if (!modal || !closeBtn) return;
-        
-        const tabs = ['about', 'privacy', 'terms', 'contact'];
-        function showTab(name) {
-            tabs.forEach(t => {
-                const btn = document.getElementById('tab-' + t);
-                const content = document.getElementById('content-' + t);
-                if (btn && content) {
-                    if (t === name) {
-                        btn.style.color = '#38bdf8';
-                        content.style.display = 'block';
-                    } else {
-                        btn.style.color = '#94a3b8';
-                        content.style.display = 'none';
-                    }
-                }
-            });
-            modal.style.display = 'flex';
-        }
-
-        tabs.forEach(t => {
-            const btn = document.getElementById('tab-' + t);
-            if (btn) btn.addEventListener('click', () => showTab(t));
-        });
-
-        document.querySelectorAll('.open-legal-modal').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const tab = link.getAttribute('data-tab') || 'about';
-                showTab(tab);
-            });
-        });
-
-        closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
-        modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
-    }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initLegalModal);
-    } else {
-        initLegalModal();
-    }
-})();
-</script>
-
 </body>
 </html>

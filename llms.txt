@@ -1,28 +1,30 @@
 # Omni Calculator — Simple, Scientific & Financial Web Calculator
 
-> Omni Calculator is a fast, responsive, and free multi-functional online calculator for standard arithmetic, percentage calculations, date differences, unit conversions, BMI, and loan EMI.
+> Omni Calculator is a fast, responsive, and free 9-in-1 online calculator suite for standard & scientific equations, natural-language CalcPad math notes, percentages, loan EMI & prepayment modeling, 8-category unit conversions, date & age arithmetic, BMI & TDEE health metrics, discounts, and programmer base conversions.
 
 Website: https://calculator.corelumetech.in/
 Developer & Publisher: Corelume Tech (https://corelumetech.in)
-Privacy Policy: 100% Client-Side Processing. No user data, files, or strings are collected, stored, or transmitted to any server.
+Contact: contact@corelumetech.in
+Privacy Policy: 100% Client-Side Processing. No user inputs, equations, notes, or calculation results are collected, stored, or transmitted to any server.
 
 ## Overview
-Omni Calculator is a fast, responsive, and free multi-functional online calculator for standard arithmetic, percentage calculations, date differences, unit conversions, BMI, and loan EMI.
+Omni Calculator is a client-side web calculation workspace designed with the Corelume Studio Neo-Retro Minimalist interface (Paper Light & Studio Dark themes). All math evaluations run locally in browser memory with zero server round-trips.
 
-## Core Features
-- Standard multi-operation arithmetic calculator with live calculation tape/history
-- Triple-mode Percentage Calculator (X% of Y, X is what % of Y, and % increase/decrease)
-- Date difference calculator (exact breakdown in days, months, and years)
-- Comprehensive Unit Converter for Length, Weight, and Temperature
-- Health BMI Calculator with instant WHO weight category classification
-- Financial Loan EMI Calculator with monthly breakdown and total interest visualization
-- Commercial Discount Calculator with savings calculation
+## Core Modules & Features
+- Standard & Scientific Calculator: Braun-inspired olive-sage LCD screen with live expression preview, [STD | SCI] toggle, DEG/RAD mode, memory bank (MC/MR/M+/M-), safe recursive-descent parser, keyboard input with key flash, and interactive Paper Tape history (click-to-reuse, inline notes, copy, and .txt export).
+- CalcPad Smart Math Scratchpad: Soulver-style multi-line editor supporting variables (e.g., `salary = 8500`, `tax = 22% of salary`), inline unit conversions (`120 km in miles`), percentages (`1500 + 18%`), multi-line aggregates (`sum`, `avg`), and clickable presets (`Freelance Invoice`, `Trip Split`, `SaaS MRR`).
+- Percentage Calculator: Live triple-mode solver for X% of Y, X is what % of Y, and % Increase/Decrease with step-by-step formulas.
+- Loan & EMI Analyzer: Multi-currency selector ($, ₹, €, £), synced sliders, animated SVG Principal vs. Interest donut chart, Extra Monthly Prepayment simulator (months & interest saved), and expandable Yearly/Monthly amortization schedule with CSV export.
+- Unit Converter: 8 categories (Length, Weight, Temperature, Area, Volume, Speed, Data, Time), bidirectional input, instant swap, and a live All Equivalents grid.
+- Date & Age Calculator: Business-day / weekday date difference, exact age & next birthday countdown, and Add/Subtract date offset arithmetic.
+- BMI & TDEE Health Metrics: Metric & Imperial toggle, animated WHO BMI spectrum gauge, healthy weight range, and Mifflin-St Jeor BMR & daily calorie (TDEE) estimation.
+- Commercial Discount Calculator: Stacked promo discounts, sales tax/GST support, and step-by-step savings breakdown.
+- Programmer Base Converter: Live synchronized DEC, HEX, BIN, and OCT inputs with an interactive 16-bit / 32-bit toggle strip and bitwise shift/NOT controls.
 
 ## Benchmarks & Technical Specifications
-- 7 Dedicated calculation and conversion modules in a single unified interface
-- Instant 0ms calculation updates with zero page reloads
-- 100% Client-side execution without server transmission
-- Persistent calculation history tape during your browser session
+- 9 dedicated calculation and conversion modules in a unified client-side interface
+- Instant 0ms local evaluation using a safe recursive-descent expression parser (zero eval or dynamic Function execution)
+- Persistent browser-local Paper Tape history and theme/SFX preferences
 
 ## Ecosystem Tools by Corelume Tech
 - Omni Calculator: https://calculator.corelumetech.in/
